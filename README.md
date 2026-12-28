@@ -1,28 +1,52 @@
-# Inventory Management
+# CLI Inventory Management
 
-A Python console application with a browser demo for managing store inventory using SQLAlchemy ORM and SQLite.
+A Python command-line application for managing store inventory using SQLAlchemy ORM and SQLite.
 
 ## Overview
 
-The application imports product data from a CSV file, stores records in a SQLite database, and allows users to manage inventory through a console menu.
+CLI Inventory Management allows users to import product data from a CSV file, store inventory records in a SQLite database, and manage products through an interactive console menu.
 
 ## Features
 
-- Import and clean inventory data from CSV.
-- Store products using SQLAlchemy ORM.
+- Import and clean inventory data from CSV files.
+- Store and manage products using SQLAlchemy ORM.
 - View product details by ID.
-- Add new products.
-- Convert product prices into cents.
-- Export database records to a CSV backup.
+- Add new products through the console menu.
+- Convert product prices into cents for storage.
+- Track product quantities and last update dates.
+- Export inventory records to CSV backups.
+- Skip duplicate products during CSV imports.
 
 ## Technologies
 
 - Python
 - SQLAlchemy
 - SQLite
-- CSV and File I/O
+- CSV
+- File I/O
+
+## Project Structure
+
+```text
+CLIinventory/
+├── app.py
+├── models.py
+├── sqlite_CSV_backup.py
+├── sqlite_backup_API.py
+├── inventory.csv
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
 
 ## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/gutiluis/CLIinventory.git
+cd CLIinventory
+```
 
 Install the dependencies:
 
@@ -30,7 +54,9 @@ Install the dependencies:
 pip install -r requirements.txt
 ```
 
-Run the application:
+## Run the Application
+
+Start the interactive console application:
 
 ```bash
 python app.py
@@ -38,37 +64,41 @@ python app.py
 
 ## Usage
 
-Choose an option from the console menu:
+The application provides an interactive menu for managing inventory.
 
-| Option | Description             |
-| ------ | ----------------------- |
-| `V`    | View a product by ID    |
-| `A`    | Add a new product       |
-| `B`    | Export inventory to CSV |
+Available operations include:
+
+| Option | Description |
+|---|---|
+| `V` | View a product by ID |
+| `A` | Add a new product |
+| `B` | Export inventory to a CSV backup |
+| `E` | Exit the application |
+
+The initial setup menu also allows you to import an existing inventory CSV, create a new inventory, or continue working with an existing database.
 
 ## Data Model
 
-The `Product` model contains:
+The application uses a SQLAlchemy `Product` model with the following fields:
 
-- `product_id` – Automatically generated primary key.
-- `product_name` – Product name.
-- `product_quantity` – Available quantity.
-- `product_price` – Price stored in cents.
-- `date_updated` – Last update date.
+| Field | Description |
+|---|---|
+| `id` | Automatically generated primary key |
+| `product_name` | Product name |
+| `product_quantity` | Available inventory quantity |
+| `product_price` | Product price stored in cents |
+| `date_updated` | Last update date |
 
 ## Input and Output
 
 - **Input:** `inventory.csv`
-- **Database:** SQLite
-- **Output:** CSV inventory backup
+- **Database:** `inventory.db` (SQLite)
+- **Output:** CSV inventory backup files
 
----
+## License
 
-### to run the flask rest api
+See the [LICENSE](LICENSE) file for license information.
 
-```
-python3 flask_rest_api.py
-```
 
 ---
 
